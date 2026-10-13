@@ -1,0 +1,5 @@
+node_modules/
+.claude/
+
+# private hosts and links — see src/config.example.js
+src/config.local.js

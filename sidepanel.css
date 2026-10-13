@@ -1,0 +1,269 @@
+/* sidepanel.css — UltraTech brand: yellow #fff200, blue #004a8d, red #d7242b. */
+
+:root {
+  --yellow:      #fff200;
+  --yellow-soft: #fffbc2;
+  --blue:        #004a8d;
+  --blue-dark:   #00366a;
+  --blue-tint:   #e8f0f8;
+  --red:         #d7242b;
+  --link:        #0994db;
+  --text:        #231f20;
+  --muted:       #6b6769;
+  --line:        #e3e1e1;
+  --bg:          #ffffff;
+  --card:        #f6f6f6;
+  --green:       #247a2b;
+  --orange:      #9e4a00;
+  --radius:      8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  min-width: 260px;
+}
+
+/* Footer sticks to the bottom of the panel, however short the content is. */
+html { height: 100%; }
+body { min-height: 100%; display: flex; flex-direction: column; }
+#app { flex: 1; display: flex; flex-direction: column; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--blue);
+  border-bottom: 3px solid var(--yellow);
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--yellow);
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.5px;
+}
+
+.logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+.logo-title { color: #fff; font-weight: 700; font-size: 15px; }
+.logo-sub   { color: var(--yellow); font-size: 11px; font-weight: 500; letter-spacing: 0.4px; }
+
+/* ─── Context line ───────────────────────────────────────────────────────── */
+
+.context {
+  padding: 8px 14px;
+  background: var(--yellow-soft);
+  border-bottom: 1px solid var(--line);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--blue-dark);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.context-none { background: var(--card); color: var(--muted); }
+
+/* ─── Sections ───────────────────────────────────────────────────────────── */
+
+.section { padding: 12px 14px 4px; }
+.section:last-child { padding-bottom: 16px; }
+
+.section-label {
+  margin-bottom: 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hint { margin-top: 6px; font-size: 11px; color: var(--muted); }
+
+/* ─── Environment pills ──────────────────────────────────────────────────── */
+
+.pill-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+.pill {
+  padding: 8px 0;
+  border: 1.5px solid var(--blue);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--blue);
+  font-weight: 600;
+  transition: background 120ms, color 120ms;
+}
+.pill:hover  { background: var(--blue-tint); }
+.pill.active { background: var(--blue); color: #fff; box-shadow: inset 0 -3px 0 var(--yellow); }
+
+/* ─── Language chips ─────────────────────────────────────────────────────── */
+
+.lang-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 6px 8px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  transition: background 120ms, border-color 120ms;
+}
+.chip:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-tint); }
+.chip.active { background: var(--yellow); border-color: var(--blue); color: var(--blue-dark); }
+.chip:disabled { opacity: 0.45; }
+
+/* Circle holding the native-script symbol. */
+.chip-icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.chip.active .chip-icon { background: var(--blue-dark); color: var(--yellow); }
+
+.chip-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ─── AEM actions ────────────────────────────────────────────────────────── */
+
+.action-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+.action-btn {
+  padding: 8px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  font-weight: 600;
+  color: var(--blue);
+  transition: background 120ms, border-color 120ms;
+}
+.action-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-tint); }
+.action-btn:disabled { color: #aaa; background: var(--card); }
+.action-btn.faded    { opacity: 0.5; }
+.action-btn.live     { background: var(--yellow); border-color: var(--blue); color: var(--blue-dark); }
+.action-btn.live:hover { background: #ffe900; }
+
+/* ─── Bookmark tiles ─────────────────────────────────────────────────────── */
+
+.tile-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  cursor: pointer;
+  transition: border-color 120ms, background 120ms;
+}
+.tile:hover { border-color: var(--blue); background: var(--blue-tint); }
+
+.tile-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.tile-favicon { width: 16px; height: 16px; flex: none; border-radius: 3px; }
+
+.tile-add { justify-content: center; min-width: 36px; color: var(--blue); font-weight: 700; font-size: 16px; padding: 4px 10px; }
+
+.tile-delete {
+  display: none;
+  margin-left: 2px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.tile:hover .tile-delete { display: inline; }
+.tile-delete:hover { color: var(--red); }
+
+.badge {
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #fff;
+}
+.badge-prod  { background: var(--red); }
+.badge-stage { background: var(--orange); }
+.badge-local { background: var(--green); }
+
+/* ─── Bookmark form ──────────────────────────────────────────────────────── */
+
+.bm-form { display: flex; flex-direction: column; gap: 6px; }
+
+.bm-form input {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+  background: #fff;
+}
+.bm-form input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(0, 74, 141, 0.18); }
+
+.form-error { min-height: 14px; font-size: 11px; color: var(--red); }
+
+.form-actions { display: flex; gap: 6px; }
+
+.btn-save, .btn-cancel {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+.btn-save   { border: 1px solid var(--blue); background: var(--blue); color: #fff; }
+.btn-save:hover { background: var(--blue-dark); }
+.btn-cancel { border: 1px solid var(--line); background: #fff; }
+.btn-cancel:hover { background: var(--card); }
+
+/* ─── Credit line ────────────────────────────────────────────────────────── */
+
+.credit {
+  margin-top: auto;
+  padding: 14px 14px 10px;
+  text-align: center;
+  font-size: 10px;
+  opacity: 0.45;
+  transition: opacity 150ms;
+}
+.credit:hover { opacity: 0.9; }
+.credit a { color: var(--muted); text-decoration: none; }
+.credit a:hover { color: var(--blue); text-decoration: underline; }

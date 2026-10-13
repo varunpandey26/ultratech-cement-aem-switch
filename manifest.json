@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "UltraTech AEM Switch",
+  "version": "1.0.0",
+  "description": "Switch UltraTech Cement pages between environments, languages and AEM author tools.",
+
+  "permissions": ["sidePanel", "storage", "tabs", "favicon"],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+
+  "action": {
+    "default_title": "UltraTech AEM Switch",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+
+  "commands": {
+    "_execute_side_panel": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+U",
+        "mac": "Command+Shift+U"
+      },
+      "description": "Toggle UltraTech AEM Switch"
+    }
+  },
+
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  }
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- Dev-only preview: runs the panel in a normal tab with a stubbed chrome.* API.
+     Serve the project root (e.g. `python -m http.server 8765`) and open
+     /tests/preview.html?tab=<url to pretend is the active tab> -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>UltraTech AEM Switch — preview</title>
+  <link rel="stylesheet" href="../sidepanel.css" />
+  <style>body { max-width: 360px; margin: 0 auto; border-left: 1px solid #ddd; border-right: 1px solid #ddd; min-height: 100vh; }</style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const tabUrl = new URLSearchParams(location.search).get('tab') || '';
+    const store = {};
+    window.__opened = [];
+    window.chrome = {
+      runtime: { getURL: (p) => 'data:image/gif;base64,R0lGODlhAQABAAAAACw=' },
+      tabs: {
+        query: async () => [{ id: 1, url: tabUrl }],
+        create: ({ url }) => { window.__opened.push(url); console.log('OPEN', url); },
+        onActivated: { addListener() {} },
+        onUpdated:   { addListener() {} },
+      },
+      windows: { onFocusChanged: { addListener() {} } },
+      storage: { local: {
+        get: (k, cb) => cb({ [k]: store[k] }),
+        set: (o, cb) => { Object.assign(store, o); cb && cb(); },
+      } },
+    };
+  </script>
+  <script type="module" src="../sidepanel.js"></script>
+</body>
+</html>
