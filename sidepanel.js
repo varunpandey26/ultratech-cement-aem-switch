@@ -45,7 +45,8 @@ function envHTML(ctx) {
       <div class="section-label">Environment</div>
       <div class="pill-row">
         ${ENVS.map((e) => `
-          <button class="pill${ctx?.env === e.id ? ' active' : ''}" data-env="${e.id}">${e.label}</button>
+          <button class="pill${ctx?.env === e.id ? ' active' : ''}" data-env="${e.id}"
+                  title="${esc(switchEnv(ctx, e.id))}">${e.label}</button>
         `).join('')}
       </div>
     </section>`;
@@ -75,7 +76,8 @@ function actionsHTML(ctx) {
   const btn = (key, label, extra = '') => {
     const url = a[key];
     const cls = ['action-btn', extra, a.current === key ? 'faded' : ''].filter(Boolean).join(' ');
-    return `<button class="${cls}" data-url="${esc(url || '')}" ${url ? '' : 'disabled'}>${label}</button>`;
+    // The tooltip shows the exact address the button will open.
+    return `<button class="${cls}" data-url="${esc(url || '')}" title="${esc(url || 'Not available on this page')}" ${url ? '' : 'disabled'}>${label}</button>`;
   };
   return `
     <section class="section">

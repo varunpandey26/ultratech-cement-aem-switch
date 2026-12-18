@@ -151,13 +151,19 @@ is built around one model of "the page you are on":
 
 ### The content tree
 
-Pages live under one root, with one folder per language. There is one difference between
-English and the others:
+Pages live under one root, with one folder per language. In every language, English
+included, the home page and all pages sit under a `home` folder:
 
-| | Home | Page |
-|---|---|---|
-| English | `<root>/en/home` | `<root>/en/<page>` (**no** `home` segment) |
-| Any other language | `<root>/<code>/home` | `<root>/<code>/home/<page>` |
+| | Address in the content tree |
+|---|---|
+| Home page | `<root>/<code>/home` |
+| Any other page | `<root>/<code>/home/<page>` |
+
+This was checked against the content paths embedded in the rendered pages of both the
+stage and prod public sites. English also has a few older pages stored beside `home`
+rather than under it. They are read correctly when you are on their author address
+(and Admin, Edit and Properties keep their exact path), but links are never generated
+in that shape, because the public site does not serve them.
 
 ### Public addresses
 
@@ -199,6 +205,7 @@ from the rules above.
 
 | You are on | Action | You get |
 |---|---|---|
+| Public English `/corporate` | Admin | Sites console for `<root>/en/home/corporate` |
 | Public English `/corporate` | Language: Bengali | Public `/bengali/corporate` |
 | Public `/bengali/corporate` | Edit | Editor for `<root>/bn/home/corporate` |
 | Author Edit, English `/corporate` | Language: Hindi | Editor for `<root>/hi/home/corporate` |

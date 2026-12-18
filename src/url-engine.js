@@ -9,11 +9,13 @@
 //     lang     a LANGS entry, or null when the URL isn't a page
 //     pagePath language-neutral page path: '' = home, '/corporate/career'
 //
-// Content-tree rule (the only non-obvious part):
-//   English   home  /content/ultratechcement/in/en/home
-//             page  /content/ultratechcement/in/en/corporate
-//   Others    home  /content/ultratechcement/in/bn/home
-//             page  /content/ultratechcement/in/bn/home/corporate
+// Content-tree rule (the only non-obvious part). Every language, English included,
+// serves its pages from under <root>/<code>/home — verified against the content
+// paths in the rendered HTML of both the stage and prod publish sites:
+//   home  /content/ultratechcement/in/<code>/home
+//   page  /content/ultratechcement/in/<code>/home/corporate
+// (English also has a few legacy sibling pages such as in/en/corporate. Those are
+// read correctly from an author URL, but never generated.)
 // Publish URLs: English has no prefix, others use the slug (/bengali/corporate).
 
 import { ENVS, LANGS, CONTENT_ROOT, DAM_PATH, PACKMGR_PATH } from './config.js';
@@ -43,9 +45,7 @@ export const getEnv  = (id)   => ENV_BY_ID[id] ?? null;
 
 /** @returns {string} the JCR path for a language + page path. */
 export function buildContentPath(lang, pagePath) {
-  const base = `${CONTENT_ROOT}/${lang.code}`;
-  if (lang.code === 'en') return pagePath ? base + pagePath : `${base}/home`;
-  return `${base}/home${pagePath}`;
+  return `${CONTENT_ROOT}/${lang.code}/home${pagePath}`;
 }
 
 /** @returns {{ lang: object, pagePath: string } | null} */
@@ -57,7 +57,7 @@ function parseContentPath(contentPath) {
 
   let rest = (m[2] || '').replace(/\/+$/, '');
   if (rest === '/home') rest = '';
-  else if (lang.code !== 'en' && rest.startsWith('/home/')) rest = rest.slice('/home'.length);
+  else if (rest.startsWith('/home/')) rest = rest.slice('/home'.length);
   return { lang, pagePath: rest };
 }
 

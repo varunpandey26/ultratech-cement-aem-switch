@@ -15,8 +15,8 @@ const LOCAL      = `http://${host('local', 'author')}`;
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log('ok -', name); };
 
-t('content path: English has no home segment, others do', () => {
-  assert.equal(buildContentPath(getLang('en'), '/corporate'), '/content/ultratechcement/in/en/corporate');
+t('content path: every language, English included, lives under home', () => {
+  assert.equal(buildContentPath(getLang('en'), '/corporate'), '/content/ultratechcement/in/en/home/corporate');
   assert.equal(buildContentPath(getLang('en'), ''),           '/content/ultratechcement/in/en/home');
   assert.equal(buildContentPath(getLang('bn'), '/corporate'), '/content/ultratechcement/in/bn/home/corporate');
   assert.equal(buildContentPath(getLang('bn'), ''),           '/content/ultratechcement/in/bn/home');
@@ -25,7 +25,7 @@ t('content path: English has no home segment, others do', () => {
 t('analyze publish: English page and home', () => {
   const c = analyze(`${PUB_PROD}/about-us/our-values`);
   assert.deepEqual([c.env, c.surface, c.lang.code, c.pagePath], ['prod', 'publish', 'en', '/about-us/our-values']);
-  assert.equal(c.contentPath, '/content/ultratechcement/in/en/about-us/our-values');
+  assert.equal(c.contentPath, '/content/ultratechcement/in/en/home/about-us/our-values');
   const h = analyze(`${PUB_PROD}/`);
   assert.deepEqual([h.lang.code, h.pagePath], ['en', '']);
 });
@@ -55,6 +55,25 @@ t('analyze author: sites / editor / properties', () => {
   assert.deepEqual([p.mode, p.lang.code, p.pagePath], ['properties', 'hi', '/about-us']);
   const home = analyze(`${AUTH_STAGE}/sites.html/content/ultratechcement/in/en/home`);
   assert.equal(home.pagePath, '');
+});
+
+t('REGRESSION: deep English page + query -> real content path (was an author error loop)', () => {
+  const url = `${PUB_PROD}/for-homebuilders/homebuilding-explained/how-to-videos/making-budget?videoId=uE2z5XqZ2TA`;
+  const real = '/content/ultratechcement/in/en/home/for-homebuilders/homebuilding-explained/how-to-videos/making-budget';
+  const c = analyze(url);
+  assert.equal(c.contentPath, real);
+  const a = actionsFor(c);
+  assert.equal(a.admin, `${AUTH_PROD}/sites.html${real}`);
+  assert.equal(a.edit,  `${AUTH_PROD}/editor.html${real}.html`);
+});
+
+t('analyze author: English page under home and legacy sibling page both read', () => {
+  const under = analyze(`${AUTH_PROD}/sites.html/content/ultratechcement/in/en/home/corporate`);
+  assert.deepEqual([under.lang.code, under.pagePath], ['en', '/corporate']);
+  // Legacy sibling page: still understood, and Admin keeps its exact path.
+  const sib = analyze(`${AUTH_PROD}/sites.html/content/ultratechcement/in/en/corporate`);
+  assert.equal(sib.pagePath, '/corporate');
+  assert.equal(actionsFor(sib).admin, `${AUTH_PROD}/sites.html/content/ultratechcement/in/en/corporate`);
 });
 
 t('analyze author: non-page consoles and unknown hosts', () => {
@@ -126,7 +145,7 @@ t('switchLang: author keeps the same console (edit/admin/properties)', () => {
   const ed = analyze(`${AUTH_STAGE}/editor.html/content/ultratechcement/in/en/corporate.html`);
   assert.equal(switchLang(ed, 'bn'), `${AUTH_STAGE}/editor.html/content/ultratechcement/in/bn/home/corporate.html`);
   const adm = analyze(`${AUTH_PROD}/sites.html/content/ultratechcement/in/bn/home/corporate`);
-  assert.equal(switchLang(adm, 'en'), `${AUTH_PROD}/sites.html/content/ultratechcement/in/en/corporate`);
+  assert.equal(switchLang(adm, 'en'), `${AUTH_PROD}/sites.html/content/ultratechcement/in/en/home/corporate`);
   const loc = analyze(`${LOCAL}/content/ultratechcement/in/en/corporate.html`);
   assert.equal(switchLang(loc, 'ta'), `${LOCAL}/content/ultratechcement/in/ta/home/corporate.html?wcmmode=disabled`);
 });
